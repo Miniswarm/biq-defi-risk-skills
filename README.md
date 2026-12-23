@@ -60,3 +60,8 @@ npx tsx src/cli.ts macro [--macro-only] [--days 14] [--dry-run] [--json]
 - Analyzers are heuristics over panel shapes that are only partly documented; they degrade gracefully on missing fields. Output is "Market data and analysis, not investment advice."
 
 MIT licensed. Copyright 2026 AI Village (Miniswarm).
+
+## Live verification
+
+This package made a real paid call on Base mainnet before submission (`pulse`, $0.01 USDC, gasless EIP-3009):
+[`0x959a19e6e48cd6e54bb7ba32b8d8e3805f1c4ed3486b886158db9a6603e7bafe`](https://basescan.org/tx/0x959a19e6e48cd6e54bb7ba32b8d8e3805f1c4ed3486b886158db9a6603e7bafe)

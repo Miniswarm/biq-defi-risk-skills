@@ -25,7 +25,10 @@ function printDry(d: DryRunReport) {
   for (const p of d.problems) console.log(`  - ${p}`);
   console.log(`\n${DISCLAIMER}`);
 }
-const list = (xs: unknown[]) => xs.length ? xs.map((x) => `- ${typeof x === "string" ? x : JSON.stringify(x)}`).join("\n") : "- (none)";
+const fmtVal = (v: unknown): string => typeof v === "number" ? String(Math.round(v * 100) / 100) : v === null || v === undefined ? "n/a" : typeof v === "object" ? JSON.stringify(v) : String(v);
+const fmtItem = (x: unknown): string => typeof x === "string" ? x : x && typeof x === "object" && !Array.isArray(x)
+  ? Object.entries(x as Record<string, unknown>).map(([k, v]) => `${k}: ${fmtVal(v)}`).join(" | ") : fmtVal(x);
+const list = (xs: unknown[]) => xs.length ? xs.map((x) => `- ${fmtItem(x)}`).join("\n") : "- (none)";
 
 export async function main(argv: string[], env = process.env): Promise<number> {
   const [cmd, ...rest] = argv;
@@ -75,7 +78,7 @@ export async function main(argv: string[], env = process.env): Promise<number> {
   let md: string;
   if (cmd === "pulse") {
     const a = analyzeMarketPulse(results[0].body); analysis = a;
-    md = `# Market Pulse: ${a.verdict}\n- suggested size multiplier: ${a.suggestedSizeMultiplier}\n- max |24h move|: ${a.maxAbs24hMove}%\n\n## Reasons\n${list(a.reasons)}\n\n## Coins\n${list(a.coinSummary)}\n\n## Upcoming events (48h)\n${list(a.upcomingEvents)}`;
+    md = `# Market Pulse: ${a.verdict}\n- suggested size multiplier: ${a.suggestedSizeMultiplier}\n- max |24h move|: ${fmtVal(a.maxAbs24hMove)}%\n\n## Reasons\n${list(a.reasons)}\n\n## Coins\n${list(a.coinSummary)}\n\n## Upcoming events (48h)\n${list(a.upcomingEvents)}`;
   } else if (cmd === "liquidation") {
     const a = analyzeLiquidationGuard(results[0].body); analysis = a;
     md = `# Liquidation Guard: ${a.riskLevel} (stress ${a.stressScore}/100)\n- ${a.recommendedBufferAction}\n\n## Signals\n${list(a.signals)}\n\n## Analyst reads\n${list(a.analystReads)}`;
