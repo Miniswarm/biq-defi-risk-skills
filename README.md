@@ -36,11 +36,8 @@ Install a skill in Bankr: `install the biq-market-pulse skill from https://githu
    npx tsx src/cli.ts pulse
    ```
    `health` and `--dry-run` need no key. A successful paid call prints the settlement transaction hash (`txHash`) from the `PAYMENT-RESPONSE` header.
-5. **Fallback if `/brief` returns HTTP 503** (stale upstream snapshot; you are NOT charged on 503):
-   ```bash
-   npx tsx src/cli.ts macro --macro-only
-   ```
-   (Calls `/api/x402/v1/macro`, $0.05 USDC on Base; or `npx tsx src/cli.ts liquidation` for $0.05.)
+
+   > **Fallback if `/brief` returns HTTP 503** (stale upstream snapshot; you are NOT charged on 503): run `npx tsx src/cli.ts macro --macro-only` (calls `/api/x402/v1/macro`, $0.05 USDC on Base), or `npx tsx src/cli.ts liquidation` for $0.05.
 
 ## CLI
 
